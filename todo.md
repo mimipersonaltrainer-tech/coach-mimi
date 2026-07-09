@@ -1,0 +1,30 @@
+
+- [x] Fix Calendly integration - links not working
+- [x] Add fade-in animations to service cards with background images
+- [x] Update service cards with image on top half and black background on bottom half
+- [x] Add FAQ section with accordion layout to Home page
+- [x] Update "Why Move With Mimi is Different?" section with star ratings and profile avatars
+- [x] Add modal popup for client success stories with transformation details
+- [x] Replace "Why Move With Mimi is Different?" section with About Me section (1 image + 3 paragraphs)
+- [x] Move About Me section to dedicated page
+- [x] Update navigation label from "ABOUT" to "ABOUT ME"
+- [x] Remove About Me section from homepage
+- [x] Fix hero section side images visibility
+- [x] Add photo carousel to client success stories transformation modal
+- [x] Update footer contact section with email and Instagram icons
+- [x] Alternate section backgrounds between black and grey
+- [x] Remove LEARN MORE button from hero section
+- [x] Update stats section: change "500+" to "300+"
+- [x] Add count-up animation to stats section on scroll
+- [x] Add Coach Mimi's personal photo to About Me page with fade effect
+- [x] Enhance hero section with blurred and blended fade effects on both side images
+- [x] Rename Gallery section to "Fun in Vision"
+- [x] Simplify gallery to 4 featured photos in card layout
+- [x] Add "See More" button to gallery section
+- [x] Create dedicated full gallery page with all photos
+- [x] Recreate hero section blending effect from version 7f73955b
+- [x] Add subtle slow-panning animation to hero section images
+- [x] Update hero section background to match fade overlay color for smoother blending
+- [x] Update hero section background to darker black
+- [x] Add "LEARN MORE →" button next to "BOOK A SESSION" button
+- [x] Add fitness training tire flip image to Fitness Training service card

@@ -1,0 +1,549 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Dumbbell, Target, Apple, Star, Instagram, Mail, Phone, Quote } from "lucide-react";
+import { REVIEWS } from "@/data/reviews";
+import { GALLERY_IMAGES, GALLERY_CATEGORIES } from "@/data/gallery";
+import { useState } from "react";
+
+
+/**
+ * Coach Mimi Landing Page
+ * Design: Modern Athletic Minimalism
+ * - Deep charcoal background (#1a1a1a) with electric lime accents (#d4ff00)
+ * - Asymmetric layouts with generous whitespace
+ * - Bold Poppins typography for headlines, Playfair Display for quotes
+ * - Diagonal dividers and geometric accent bars
+ */
+
+export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const calendlyUrl = "https://calendly.com/mimi-personaltrainer/30min";
+
+  const filteredImages =
+    selectedCategory === "All"
+      ? GALLERY_IMAGES
+      : GALLERY_IMAGES.filter((img) => img.category === selectedCategory);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 border-b border-border">
+        <div className="container flex items-center justify-between py-4">
+            <a href="/" className="text-2xl font-bold text-accent">MOVEWITHMIMI</a>
+          <div className="hidden md:flex gap-8 items-center">
+            <a href="#about" className="text-sm font-medium hover:text-accent transition-colors">ABOUT</a>
+            <a href="#services" className="text-sm font-medium hover:text-accent transition-colors">SERVICES</a>
+            <a href="#gallery" className="text-sm font-medium hover:text-accent transition-colors">GALLERY</a>
+            <a href="/testimonials" className="text-sm font-medium hover:text-accent transition-colors">TESTIMONIALS</a>
+            <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-premium inline-block">GET STARTED</a>
+          </div>
+          <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="md:hidden btn-premium text-xs inline-block">GET STARTED</a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 bg-background overflow-hidden min-h-[600px] flex items-center">
+        {/* Full-width background with images */}
+        <div className="absolute inset-0 flex items-center">
+          {/* Left Image */}
+          <div className="absolute left-0 top-0 bottom-0 w-1/3 overflow-hidden">
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/hero-left-image-RnKTZ6MCrBp5n4mLBjpK9Y.webp"
+              alt="Professional fitness coach demonstrating strength training"
+              className="w-full h-full object-cover"
+            />
+            {/* Fade overlay on right side of left image */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background"></div>
+          </div>
+
+          {/* Right Image */}
+          <div className="absolute right-0 top-0 bottom-0 w-1/3 overflow-hidden">
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/hero-pickleball-TxCsrgPjeTea2QeEQNgTLf.webp"
+              alt="Coach Mimi playing pickleball"
+              className="w-full h-full object-cover"
+            />
+            {/* Fade overlay on left side of right image */}
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-background"></div>
+          </div>
+        </div>
+
+        {/* Centered Content */}
+        <div className="container relative z-10 flex justify-center">
+          <div className="space-y-8 text-center max-w-2xl">
+            <div className="space-y-4 flex flex-col items-center">
+              <div className="accent-bar mx-auto"></div>
+              <p className="text-sm font-bold tracking-widest text-muted">COACH MIMI NGUYEN</p>
+            </div>
+            <h1 className="text-white leading-tight">
+              Transform Your<br />
+              <span className="text-accent">Fitness Journey</span>
+            </h1>
+            <p className="text-lg text-muted-foreground italic">
+              Expert fitness coaching & pickleball training
+            </p>
+            <p className="text-base text-foreground/80 leading-relaxed">
+              Achieve your goals with <strong>personalized training programs</strong> designed for lasting results.
+            </p>
+            <div className="flex gap-4 pt-4 justify-center">
+              <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-premium inline-block">Book a Session</a>
+              <Button className="btn-outline-premium">Learn More →</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Row */}
+      <div className="bg-background border-t border-border">
+        <div className="container py-20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">500+</p>
+              <p className="text-sm text-accent mt-2">Clients Trained</p>
+            </div>
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">10+</p>
+              <p className="text-sm text-accent mt-2">Years Experience</p>
+            </div>
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">95%</p>
+              <p className="text-sm text-accent mt-2">Success Rate</p>
+            </div>
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">4.9★</p>
+              <p className="text-sm text-accent mt-2">Client Rating</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-card/50 border-t border-border">
+        <div className="container">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* Left: Image */}
+            <div className="order-2 md:order-1">
+              <img
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/fitness-training-7bzsWhFsZyyRmBNLzMkwww.webp"
+                alt="Coach Mimi demonstrating fitness training"
+                className="w-full h-auto rounded-lg shadow-xl"
+              />
+            </div>
+
+            {/* Right: Content */}
+            <div className="order-1 md:order-2 space-y-6">
+              <div className="space-y-2">
+                <div className="accent-bar"></div>
+                <h2 className="text-white">Your Dedicated Coach</h2>
+              </div>
+              <p className="text-foreground/80 leading-relaxed">
+                With over 10 years of experience in fitness training and competitive pickleball, I'm passionate about helping clients achieve their goals through personalized coaching and proven methodologies.
+              </p>
+              <p className="text-foreground/80 leading-relaxed">
+                My approach combines strength training, nutrition guidance, and sport-specific coaching to deliver comprehensive results.
+              </p>
+              <div className="space-y-3 pt-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-accent font-bold">✓</span>
+                  <span className="text-foreground">Certified Personal Trainer</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-accent font-bold">✓</span>
+                  <span className="text-foreground">Professional Pickleball Player</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-accent font-bold">✓</span>
+                  <span className="text-foreground">Nutrition Specialist</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 bg-background border-t border-border">
+        <div className="container">
+          <div className="space-y-4 mb-16">
+            <div className="accent-bar"></div>
+            <h2 className="text-white">Services</h2>
+            <p className="text-muted-foreground text-lg">
+              Comprehensive coaching programs designed to help you reach your peak performance
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Service 1: Fitness Training */}
+            <a href="/fitness-training">
+              <div className="flex flex-col rounded-lg overflow-hidden group cursor-pointer animate-fade-in" style={{animationDelay: '0s'}}>
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/fitness-training-7bzsWhFsZyyRmBNLzMkwww.webp"
+                    alt="Fitness Training"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="bg-black p-6 text-white flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Fitness Training</h3>
+                    <p className="text-sm text-gray-300 mb-3">Personalized workout plans tailored to your goals and fitness level.</p>
+                  </div>
+                  <p className="text-accent text-xs font-bold uppercase tracking-wider">STRENGTH</p>
+                </div>
+              </div>
+            </a>
+
+            {/* Service 2: Pickleball Coaching */}
+            <a href="/pickleball-coaching">
+              <div className="flex flex-col rounded-lg overflow-hidden group cursor-pointer animate-fade-in" style={{animationDelay: '0.1s'}}>
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/hero-pickleball-TxCsrgPjeTea2QeEQNgTLf.webp"
+                    alt="Pickleball Coaching"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="bg-black p-6 text-white flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Pickleball Coaching</h3>
+                    <p className="text-sm text-gray-300 mb-3">Master the fundamentals and advanced techniques of modern pickleball.</p>
+                  </div>
+                  <p className="text-accent text-xs font-bold uppercase tracking-wider">SPORT</p>
+                </div>
+              </div>
+            </a>
+
+            {/* Service 3: Nutrition Guidance */}
+            <a href="/nutrition-guidance">
+              <div className="flex flex-col rounded-lg overflow-hidden group cursor-pointer animate-fade-in" style={{animationDelay: '0.2s'}}>
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663482837991/o7iYLpkyLHuaZxZbYxHgU5/nutrition-guidance-hFHLQKjJVKJLQKJLQKJLQK.webp"
+                    alt="Nutrition Guidance"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="bg-black p-6 text-white flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Nutrition Guidance</h3>
+                    <p className="text-sm text-gray-300 mb-3">Customized nutrition plans to complement your training regimen.</p>
+                  </div>
+                  <p className="text-accent text-xs font-bold uppercase tracking-wider">WELLNESS</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Move With Mimi is Different Section */}
+      <section className="py-20 bg-background border-t border-border">
+        <div className="container">
+          <div className="space-y-4 mb-16">
+            <div className="accent-bar"></div>
+            <h2 className="text-white">Why Move With Mimi is Different?</h2>
+            <p className="text-muted-foreground text-lg">
+              Discover what our clients say makes our coaching approach unique
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {REVIEWS.map((review) => (
+              <Card key={review.id} className="bg-card border-border p-6 hover:border-accent transition-all duration-300">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex gap-1">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <span key={i} className="text-accent text-lg">★</span>
+                    ))}
+                  </div>
+                  <Quote className="w-5 h-5 text-accent flex-shrink-0" />
+                </div>
+                <p className="text-xs font-bold text-accent uppercase tracking-wider mb-3">
+                  {review.highlight}
+                </p>
+                <p className="text-foreground/80 leading-relaxed mb-6 italic">
+                  "{review.feedback}"
+                </p>
+                <div className="flex items-center gap-3 pt-4 border-t border-border">
+                  <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold text-sm">
+                    {review.avatar}
+                  </div>
+                  <div>
+                    <p className="font-bold text-foreground text-sm">{review.name}</p>
+                    <p className="text-xs text-muted-foreground">{review.role}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-20 bg-card/50 border-t border-border">
+        <div className="container">
+          <div className="space-y-4 mb-16">
+            <div className="accent-bar"></div>
+            <h2 className="text-white">Client Success Stories</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Testimonial 1 */}
+            <Card className="bg-background border-border p-8">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                ))}
+              </div>
+              <blockquote className="text-foreground/80 mb-6">
+                "Coach Mimi transformed my fitness journey. I've never felt stronger!"
+              </blockquote>
+              <div className="flex items-center gap-3 pt-4 border-t border-border">
+                <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                  S
+                </div>
+                <div>
+                  <p className="font-bold text-foreground">Sarah M.</p>
+                  <p className="text-xs text-muted-foreground">Fitness Client</p>
+                </div>
+              </div>
+            </Card>
+
+            {/* Testimonial 2 */}
+            <Card className="bg-background border-border p-8">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                ))}
+              </div>
+              <blockquote className="text-foreground/80 mb-6">
+                "Her pickleball coaching took my game to the next level. Highly recommend!"
+              </blockquote>
+              <div className="flex items-center gap-3 pt-4 border-t border-border">
+                <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                  J
+                </div>
+                <div>
+                  <p className="font-bold text-foreground">James T.</p>
+                  <p className="text-xs text-muted-foreground">Pickleball Player</p>
+                </div>
+              </div>
+            </Card>
+
+            {/* Testimonial 3 */}
+            <Card className="bg-background border-border p-8">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                ))}
+              </div>
+              <blockquote className="text-foreground/80 mb-6">
+                "Professional, dedicated, and results-driven. Best investment ever."
+              </blockquote>
+              <div className="flex items-center gap-3 pt-4 border-t border-border">
+                <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                  L
+                </div>
+                <div>
+                  <p className="font-bold text-foreground">Lisa K.</p>
+                  <p className="text-xs text-muted-foreground">Long-term Client</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-background border-t border-border">
+        <div className="container text-center space-y-8">
+          <h2 className="text-white">Ready to Transform Your Fitness?</h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Start your personalized coaching journey today and achieve the results you deserve.
+          </p>
+          <Button className="btn-premium text-lg">Book a Session Now</Button>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="gallery" className="py-20 bg-background border-t border-border">
+        <div className="container">
+          <div className="space-y-4 mb-16">
+            <div className="accent-bar"></div>
+            <h2 className="text-white">Gallery</h2>
+            <p className="text-muted-foreground text-lg">
+              See our coaching in action
+            </p>
+          </div>
+
+          {/* Category Filter */}
+          <div className="flex flex-wrap gap-3 mb-12">
+            {GALLERY_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-4 py-2 rounded transition-all font-bold ${
+                  selectedCategory === category
+                    ? "bg-accent text-accent-foreground"
+                    : "bg-card border border-border text-foreground hover:border-accent"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {/* Gallery Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredImages.map((image) => (
+              <div
+                key={image.id}
+                className="group relative overflow-hidden rounded-lg border border-border hover:border-accent transition-all duration-300"
+              >
+                <img
+                  src={image.image}
+                  alt={image.title}
+                  className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                  <h3 className="text-white font-bold text-lg mb-2">{image.title}</h3>
+                  <p className="text-accent text-sm font-semibold mb-2">{image.category}</p>
+                  <p className="text-foreground/80 text-sm">{image.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+            <p className="text-muted-foreground text-lg">Find answers to common questions about my coaching services</p>
+          </div>
+
+          <div className="max-w-3xl mx-auto space-y-4">
+            {/* FAQ Item 1 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>What is included in a coaching session?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Each session includes personalized training tailored to your goals, form correction, nutrition guidance, and progress tracking. Whether it's fitness training or pickleball coaching, I focus on delivering comprehensive results.
+              </p>
+            </details>
+
+            {/* FAQ Item 2 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>How long are the coaching sessions?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Standard sessions are 60 minutes, but I offer flexible options including 30-minute quick sessions and 90-minute intensive training programs. We can customize the duration based on your needs and schedule.
+              </p>
+            </details>
+
+            {/* FAQ Item 3 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>What is your cancellation policy?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                I require 24 hours notice for cancellations. If you need to reschedule, just let me know and we'll find a time that works for you. Life happens, and I'm flexible with scheduling.
+              </p>
+            </details>
+
+            {/* FAQ Item 4 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>Do you offer group coaching or only one-on-one?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                I primarily offer personalized one-on-one coaching to ensure maximum attention to your technique and goals. However, I'm open to discussing group pickleball clinics for interested clients.
+              </p>
+            </details>
+
+            {/* FAQ Item 5 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>What's your experience with beginners?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Absolutely! I work with clients at all levels, from complete beginners to advanced athletes. My approach is patient, encouraging, and focused on building proper fundamentals from day one.
+              </p>
+            </details>
+
+            {/* FAQ Item 6 */}
+            <details className="group border border-border rounded-lg p-6 hover:border-accent transition-colors cursor-pointer">
+              <summary className="flex items-center justify-between font-semibold text-lg cursor-pointer select-none">
+                <span>Can you help with nutrition planning?</span>
+                <span className="text-accent text-xl group-open:rotate-180 transition-transform">+</span>
+              </summary>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Yes! As a Nutrition Specialist, I provide customized nutrition guidance to complement your training. I can help with meal planning, hydration strategies, and performance nutrition.
+              </p>
+            </details>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-muted-foreground mb-4">Still have questions? Let's chat!</p>
+            <a href="https://instagram.com/coachmimi.n" target="_blank" rel="noopener noreferrer" className="btn-premium inline-block">Message on Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-card/50 border-t border-border py-16">
+        <div className="container">
+          <div className="grid md:grid-cols-3 gap-12 mb-12">
+            {/* Brand */}
+            <div>
+              <h3 className="text-2xl font-bold text-accent mb-4">MOVEWITHMIMI</h3>
+              <p className="text-muted-foreground">
+                Expert fitness coaching and pickleball training for lasting results.
+              </p>
+            </div>
+
+            {/* Links */}
+            <div className="space-y-4">
+              <h4 className="font-bold text-foreground">Quick Links</h4>
+              <div className="space-y-2">
+                <a href="#about" className="text-muted-foreground hover:text-accent transition-colors block">About Me</a>
+                <a href="#services" className="text-muted-foreground hover:text-accent transition-colors block">Services</a>
+                <a href="#testimonials" className="text-muted-foreground hover:text-accent transition-colors block">Testimonials</a>
+              </div>
+            </div>
+
+            {/* Contact */}
+            <div className="space-y-4">
+              <h4 className="font-bold text-foreground">Get In Touch</h4>
+              <div className="space-y-3">
+                <a href="https://instagram.com/coachmimi.n" className="text-muted-foreground hover:text-accent transition-colors flex items-center gap-2">
+                  <Instagram className="w-4 h-4" />
+                  <span>@coachmimi.n</span>
+                </a>
+                <a href="mailto:contact@coachmimi.com" className="text-muted-foreground hover:text-accent transition-colors flex items-center gap-2">
+                  <Mail className="w-4 h-4" />
+                  <span>Contact</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-border pt-8 text-center text-muted-foreground text-sm">
+            <p>Made with Manus</p>
+          </div>
+        </div>
+      </footer>
+
+
+    </div>
+  );
+}
